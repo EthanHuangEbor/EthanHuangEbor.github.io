@@ -1,12 +1,10 @@
 {
-  "name": "aether-archive",
-  "version": "1.0.0",
+  "name": "ethan-huang-portfolio",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build-index.mjs",
-    "serve": "python3 -m http.server 8000"
-  },
-  "dependencies": {},
-  "devDependencies": {}
+    "build": "node scripts/build.mjs",
+    "serve": "python3 -m http.server 8000 --directory dist"
+  }
 }

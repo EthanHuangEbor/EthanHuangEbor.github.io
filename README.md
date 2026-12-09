@@ -1,154 +1,32 @@
-# Ethan Huang · 个人主页
+# 黄奕博 · Ethan Huang
 
-这是一个面向 GitHub Pages 的静态个人主页，主线是 CV、项目经历和 Markdown 知识图谱；生活记录保留为隐藏的 field notes，工程小工具等需求明确后再逐步开发。
+极简个人项目展示页，保留简短介绍、公开项目、科研经历与联系方式。
 
-## 主要功能
-
-- CV / 项目：在 `data/site.json` 中维护项目卡片，每个项目包含问题、方法、结果和 repo 链接。
-- 知识图谱：在 `content/knowledge/` 中维护 Markdown 笔记，使用 `[[笔记标题]]` 建立双链。构建脚本会生成目录树和图谱索引。
-- Field notes：在 `content/life/eat`、`drink`、`play`、`diary` 下添加 Markdown 卡片；入口藏在 About 页。
-- 未来工程工具：标准大气、马赫数、布雷顿循环等交互工具先保留为路线图，后续按具体需求开发。
-- 自动部署：`.github/workflows/pages.yml` 会在 push 到 `main` 时生成索引并部署到 GitHub Pages。
+网站：[ethanhuangebor.github.io](https://ethanhuangebor.github.io/)
 
 ## 本地预览
 
-```bash
-node scripts/build-index.mjs
-python -m http.server 8000
-```
-
-然后访问：
-
-```text
-http://localhost:8000
-```
-
-不要直接双击 `index.html`。浏览器通常会阻止静态页面读取本地 JSON 和 Markdown 文件。
-
-## 修改个人信息
-
-编辑：
-
-```text
-data/site.json
-```
-
-重点修改：
-
-- `profile.name`
-- `profile.handle`
-- `profile.email`
-- `profile.github`
-- `profile.repo`
-- `projects`
-- `skills`
-- `timeline`
-
-## 添加知识笔记
-
-新建文件：
-
-```text
-content/knowledge/航空发动机/某个概念.md
-```
-
-推荐格式：
-
-```markdown
----
-title: 某个概念
-date: 2026-06-16
-domain: 航空发动机
-tags: [航空发动机, 热力学]
-status: seed
-summary: 用一句话说明这篇笔记解决什么问题。
----
-
-# 某个概念
-
-正文内容。
-
-关联到 [[布雷顿循环]] 和 [[标准大气模型]]。
-```
-
-运行：
+无需安装第三方依赖，使用 Node.js 20+ 与 Python 3：
 
 ```bash
-node scripts/build-index.mjs
+npm run build
+npm run serve
 ```
 
-生成文件：
+访问 `http://localhost:8000`。页面预渲染为 HTML，不依赖 JavaScript、GitHub API、外部字体或第三方脚本。
 
-```text
-data/knowledge-index.json
-data/life-index.json
-```
+## 更新内容
 
-## 添加隐藏生活记录
+- `data/site.json`：个人简介、公开项目、科研经历。
+- `assets/css/style.css`：响应式样式。
+- `scripts/build.mjs`：校验项目链接，生成根目录的 `index.html` 与发布目录 `dist/`。
 
-例如新增一次吃的记录：
+编辑后运行 `npm run build`，把生成后的 `index.html` 一起提交。科研经历仅展示简介与个人贡献；代码链接只指向已确认公开的项目。新增项目前应重新检查仓库可见性及 README，Fork 不作为原创项目列入。
 
-```text
-content/life/eat/北京-某店-某菜.md
-```
+2026-12-09 核对了 GitHub 仓库与 README；科研简介依据本人 2026-11-12 简历，软体机械臂论文状态依据 2026-12-02 重投回执，表述为修订后在审。
 
-推荐格式：
+## 部署
 
-```markdown
----
-title: 某店某菜
-date: 2026-06-16
-category: eat
-city: 北京
-place: 某地点
-item: 某菜
-rating: 4.2
-price: ¥35
-summary: 一句话评价。
-tags: [校园周边, 高性价比]
----
+`.github/workflows/pages.yml` 在推送 `main` 后构建并部署 `dist/` 到 GitHub Pages。Vercel 同样使用 `dist/`。
 
-# 某店某菜
-
-## 评价
-
-正文内容。
-```
-
-## 部署到 GitHub Pages
-
-1. 使用仓库 `EthanHuangEbor.github.io`。
-2. 将本项目所有文件推送到 `main` 分支。
-3. 进入仓库 `Settings → Pages`。
-4. 在 `Build and deployment` 中选择 `GitHub Actions`。
-5. 推送后查看 `Actions`，部署成功后访问 `https://ethanhuangebor.github.io/`。
-
-## 目录结构
-
-```text
-.
-├── index.html
-├── assets/
-│   ├── css/style.css
-│   ├── js/app.js
-│   └── img/sigil.svg
-├── content/
-│   ├── knowledge/
-│   └── life/
-├── data/
-│   ├── site.json
-│   ├── knowledge-index.json
-│   └── life-index.json
-├── scripts/build-index.mjs
-└── .github/workflows/pages.yml
-```
-
-## 更新原则
-
-建议每周更新三类内容：
-
-- 一张专业知识卡片。
-- 一条项目进展或复盘。
-- 一条生活判断记录。
-
-长期坚持后，这个主页会自然变成公开作品集、复习系统和个人成长档案。
+发布目录仅包含生成的主页、样式、头像与 `.nojekyll`。原 `content/`、课程资料与刷题资源留在仓库中供本人归档，不参与构建或发布。学生工作数据、生活与知识栏目、旧页面路由和留言脚本已从主页移除。

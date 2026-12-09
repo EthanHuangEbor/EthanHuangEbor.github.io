@@ -1,71 +1,169 @@
 <!doctype html>
+<!-- Generated from data/site.json by scripts/build.mjs. -->
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="HYB 的个人主页：科研经历、工程项目、知识图谱与生活记录。" />
-  <title>HYB的个人主页</title>
-  <link rel="icon" href="assets/img/dog-avatar.png" type="image/png" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="黄奕博 Ethan Huang，北航飞行器动力工程本科生。公开项目与科研经历，涵盖机器学习、机器人和开发工具。">
+  <meta name="theme-color" content="#fafbfa">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="黄奕博 · Ethan Huang">
+  <meta property="og:description" content="机器学习、机器人与工程。公开项目与科研经历。">
+  <meta property="og:url" content="https://ethanhuangebor.github.io/">
+  <title>黄奕博 · Ethan Huang</title>
+  <link rel="canonical" href="https://ethanhuangebor.github.io/">
+  <link rel="icon" href="assets/img/dog-avatar.png" type="image/png">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-  <aside class="sidebar" aria-label="主导航">
-    <a class="brand" href="#/home" aria-label="回到首页">
-      <span class="brand-mark" id="brandAvatar"><img src="assets/img/dog-avatar.png" alt="小狗头像" /></span>
-      <span>
-        <strong id="brandName">Ethan Huang</strong>
-        <small id="brandTitle">BUAA · Propulsion</small>
-      </span>
-    </a>
+<body id="top">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="page">
+    <header class="site-header">
+      <a class="identity" href="#top" aria-label="Ethan Huang，回到顶部">
+        <img src="assets/img/dog-avatar.png" alt="" width="32" height="32">
+        <span>Ethan Huang</span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="#projects">项目</a>
+        <a href="#research">科研</a>
+        <a href="https://github.com/EthanHuangEbor">GitHub</a>
+      </nav>
+    </header>
 
-    <nav class="nav" id="mainNav">
-      <a href="#/home" data-route="home">首页</a>
-      <a href="#/cv" data-route="cv">科研经历</a>
-      <a href="#/student-work" data-route="student-work">学工经历</a>
-      <a href="#/awards" data-route="awards">所获奖项</a>
-      <a href="#/knowledge" data-route="knowledge">知识图谱</a>
-      <a href="#/life" data-route="life">生活</a>
-      <a href="#/guestbook" data-route="guestbook">留言</a>
-    </nav>
+    <main id="main">
+      <section class="intro" aria-labelledby="intro-title">
+        <p class="eyebrow">Engineering, with curiosity.</p>
+        <h1 id="intro-title">黄奕博<span lang="en">Ethan Huang</span></h1>
+        <p class="affiliation">北京航空航天大学 · 飞行器动力工程 · 2024 级本科生</p>
+        <p class="intro-copy">探索机器学习与工程的交汇，做一些有用的工具。</p>
+        <ul class="focus" aria-label="关注方向"><li>AI for Science</li><li>Robotics</li><li>Developer Tools</li></ul>
+        <a class="contact-link" href="mailto:24376333@buaa.edu.cn">24376333@buaa.edu.cn</a>
+      </section>
 
-    <div class="sidebar-note">
-      <span class="note-kicker">Now</span>
-      <p>Projects, notes, and field records.</p>
-    </div>
-  </aside>
+      <section class="work-section" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">Open source</p><h2 id="projects-title">公开项目</h2></div>
+          <a class="quiet-link" href="https://github.com/EthanHuangEbor?tab=repositories&amp;type=public">全部公开仓库</a>
+        </div>
+        <div class="project-list">
+          <article class="project">
+            <div class="project-title">
+              <h3><a href="https://github.com/EthanHuangEbor/AeroEngineDesign_BasedOnAI">MTA-VHEP</a></h3>
+              <p class="subtitle">变循环混合电推进概念设计</p>
+            </div>
+            <div class="project-body">
+              <p>面向中型运输机，搭建从发动机与混合电系统到航程任务的概念仿真链路，完成 225 组敏感性分析。</p>
+              <ul class="tags" aria-label="技术与方向"><li>Python</li><li>Propulsion</li><li>概念设计</li></ul>
+            </div>
+            <a class="repo-link" href="https://github.com/EthanHuangEbor/AeroEngineDesign_BasedOnAI" aria-label="在 GitHub 查看 MTA-VHEP">代码</a>
+          </article>
+          <article class="project">
+            <div class="project-title">
+              <h3><a href="https://github.com/EthanHuangEbor/MachineLearning">SLAM Baselines</a></h3>
+              <p class="subtitle">视觉定位与建图研究基线</p>
+            </div>
+            <div class="project-body">
+              <p>在 KITTI 数据集上比较 ORB、DSO、SVO 三类 Python 研究基线，统一轨迹评估与消融分析。</p>
+              <ul class="tags" aria-label="技术与方向"><li>Python</li><li>Computer Vision</li><li>KITTI</li></ul>
+            </div>
+            <a class="repo-link" href="https://github.com/EthanHuangEbor/MachineLearning" aria-label="在 GitHub 查看 SLAM Baselines">代码</a>
+          </article>
+          <article class="project">
+            <div class="project-title">
+              <h3><a href="https://github.com/EthanHuangEbor/VoiceLens">VoiceLens</a></h3>
+              <p class="subtitle">为 AI 工具接入语音</p>
+            </div>
+            <div class="project-body">
+              <p>实时语音输入与音频转写，共用一套引擎，连接 DeepSeek Harness 插件、命令行与多种转写服务。</p>
+              <ul class="tags" aria-label="技术与方向"><li>JavaScript</li><li>Speech</li><li>CLI</li></ul>
+            </div>
+            <a class="repo-link" href="https://github.com/EthanHuangEbor/VoiceLens" aria-label="在 GitHub 查看 VoiceLens">代码</a>
+          </article>
+          <article class="project">
+            <div class="project-title">
+              <h3><a href="https://github.com/EthanHuangEbor/Agent-Team">Agent-Team</a></h3>
+              <p class="subtitle">三省六部式多智能体协作</p>
+            </div>
+            <div class="project-body">
+              <p>面向 Codex 与 Claude Code 的技能包，将规划、审议、执行与复核组织成职责清晰的协作流程。</p>
+              <ul class="tags" aria-label="技术与方向"><li>Agent Skills</li><li>Codex</li><li>Claude Code</li></ul>
+            </div>
+            <a class="repo-link" href="https://github.com/EthanHuangEbor/Agent-Team" aria-label="在 GitHub 查看 Agent-Team">代码</a>
+          </article>
+          <article class="project">
+            <div class="project-title">
+              <h3><a href="https://github.com/EthanHuangEbor/ECompany">NorthBridge Trade</a></h3>
+              <p class="subtitle">北贸星桥 · 企业外贸转型原型</p>
+            </div>
+            <div class="project-body">
+              <p>以规则评测梳理企业需求，匹配服务商候选，并生成可解释的外贸行动建议书。</p>
+              <ul class="tags" aria-label="技术与方向"><li>JavaScript</li><li>Rule Engine</li><li>MVP</li></ul>
+            </div>
+            <a class="repo-link" href="https://github.com/EthanHuangEbor/ECompany" aria-label="在 GitHub 查看 NorthBridge Trade">代码</a>
+          </article>
+          <article class="project">
+            <div class="project-title">
+              <h3><a href="https://github.com/EthanHuangEbor/hubei-gaokao-advisor">Hubei Gaokao Advisor</a></h3>
+              <p class="subtitle">湖北高考志愿推荐原型</p>
+            </div>
+            <div class="project-body">
+              <p>按院校专业组生成“冲、稳、保”志愿草表，提供数据导入与推荐解释；演示数据为虚构样本。</p>
+              <ul class="tags" aria-label="技术与方向"><li>Python</li><li>FastAPI</li><li>MVP</li></ul>
+            </div>
+            <a class="repo-link" href="https://github.com/EthanHuangEbor/hubei-gaokao-advisor" aria-label="在 GitHub 查看 Hubei Gaokao Advisor">代码</a>
+          </article>
+          <article class="project">
+            <div class="project-title">
+              <h3><a href="https://github.com/EthanHuangEbor/dsh-input-queue">DSH Input Queue</a></h3>
+              <p class="subtitle">可编辑的智能体消息队列</p>
+            </div>
+            <div class="project-body">
+              <p>为 DeepSeek Harness 增加可见的输入队列，支持逐条编辑、删除、调整顺序与即时插话。</p>
+              <ul class="tags" aria-label="技术与方向"><li>TypeScript</li><li>Plugin</li><li>Developer Tools</li></ul>
+            </div>
+            <a class="repo-link" href="https://github.com/EthanHuangEbor/dsh-input-queue" aria-label="在 GitHub 查看 DSH Input Queue">代码</a>
+          </article>
+        </div>
+      </section>
 
-  <header class="mobile-bar">
-    <a class="mobile-brand" href="#/home"><span class="brand-mark"><img src="assets/img/dog-avatar.png" alt="小狗头像" /></span><strong>Ethan Huang</strong></a>
-    <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="mainNav">目录</button>
-    <nav class="mobile-nav" aria-label="移动端导航">
-      <a href="#/home">首页</a>
-      <a href="#/cv">科研</a>
-      <a href="#/student-work">学工</a>
-      <a href="#/awards">奖项</a>
-      <a href="#/knowledge">图谱</a>
-      <a href="#/life">生活</a>
-      <a href="#/guestbook">留言</a>
-    </nav>
-  </header>
+      <section class="work-section research-section" id="research" aria-labelledby="research-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">Research</p><h2 id="research-title">科研经历</h2></div>
+          <p class="section-aside">从建模到实验验证</p>
+        </div>
+        <div class="research-list">
+          <article class="research-item">
+            <div class="research-title"><h3>可穿戴软体机械臂运动学控制</h3><p class="period">2026.04–2026.07</p></div>
+            <div class="research-body">
+              <p>以双 LSTM 与循环一致性约束建模气动软臂的正、逆运动学。负责对照实验设计，实现三类基线，包括分段恒曲率（PCC）控制算法。</p>
+              <p class="research-note">论文第三作者 · IEEE RA-L 修订后在审</p>
+              <ul class="tags" aria-label="技术与方向"><li>Soft Robotics</li><li>LSTM</li><li>Control</li></ul>
+            </div>
+          </article>
+          <article class="research-item">
+            <div class="research-title"><h3>基于神经网络的涡轮盘设计优化</h3><p class="period">2026.02–2026.06</p></div>
+            <div class="research-body">
+              <p>完成 ANSYS 拓扑优化数据提取与特征构建，实现 FNN / MLP 模型，用于预测涡轮盘优化结果。</p>
 
-  <main class="app-shell" id="app" tabindex="-1">
-    <section class="loading-card">
-      <p>Loading HYB homepage...</p>
-    </section>
-  </main>
+              <ul class="tags" aria-label="技术与方向"><li>ANSYS</li><li>MLP</li><li>Optimization</li></ul>
+            </div>
+          </article>
+          <article class="research-item">
+            <div class="research-title"><h3>基于 PINN 的辐射场预测</h3></div>
+            <div class="research-body">
+              <p>参与辐射场机器学习研究，探索将物理约束引入预测模型。</p>
 
-  <template id="articleTemplate">
-    <article class="article-panel">
-      <header class="article-header">
-        <p class="eyebrow"></p>
-        <h1></h1>
-        <p class="summary"></p>
-        <div class="tag-row"></div>
-      </header>
-      <div class="article-body prose"></div>
-    </article>
-  </template>
+              <ul class="tags" aria-label="技术与方向"><li>Physics-informed ML</li><li>Radiation</li></ul>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
 
-  <script type="module" src="assets/js/app.js"></script>
+    <footer>
+      <p>Ethan Huang <span>·</span> Beijing</p>
+      <div><a href="mailto:24376333@buaa.edu.cn">Email</a><a href="https://github.com/EthanHuangEbor">GitHub</a><a href="#top">回到顶部</a></div>
+    </footer>
+  </div>
 </body>
 </html>

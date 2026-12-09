@@ -1,485 +1,83 @@
 {
   "profile": {
-    "name": "Ethan Huang",
-    "handle": "@EthanHuangEbor",
-    "avatarText": "",
-    "avatarImage": "assets/img/dog-avatar.png",
-    "avatarAlt": "小狗头像",
-    "title": "北航 · 飞行器动力工程 · 大二",
-    "tagline": "项目经历、学习笔记、生活记录。",
-    "location": "Beijing / BUAA",
+    "name": "黄奕博",
+    "englishName": "Ethan Huang",
+    "affiliation": "北京航空航天大学 · 飞行器动力工程 · 2024 级本科生",
+    "intro": "探索机器学习与工程的交汇，做一些有用的工具。",
+    "focus": ["AI for Science", "Robotics", "Developer Tools"],
     "email": "24376333@buaa.edu.cn",
     "github": "https://github.com/EthanHuangEbor",
-    "repo": "https://github.com/EthanHuangEbor/EthanHuangEbor.github.io",
-    "cvPdf": "#",
-    "status": "飞行动力 / ML / Robotics"
+    "url": "https://ethanhuangebor.github.io/"
   },
-  "guestbook": {
-    "provider": "giscus",
-    "repo": "EthanHuangEbor/EthanHuangEbor.github.io",
-    "repoId": "R_kgDOQmpJlw",
-    "category": "General",
-    "categoryId": "DIC_kwDOQmpJl84C_s72",
-    "mapping": "pathname",
-    "strict": "0",
-    "reactionsEnabled": "1",
-    "emitMetadata": "0",
-    "inputPosition": "bottom",
-    "theme": "light",
-    "lang": "zh-CN"
-  },
-  "heroStats": [
-    {
-      "label": "Project Repos",
-      "value": "4",
-      "hint": "已整理到 GitHub"
-    },
-    {
-      "label": "Primary Focus",
-      "value": "Propulsion",
-      "hint": "飞行动力与工程计算"
-    },
-    {
-      "label": "Graph Nodes",
-      "value": "auto",
-      "hint": "Markdown 自动索引"
-    }
-  ],
-  "principles": [],
-  "skills": [
-    {
-      "group": "工程与科研",
-      "items": [
-        "飞行器动力基础",
-        "工程热力学",
-        "流体力学",
-        "航空发动机原理",
-        "科研复现与对照实验"
-      ]
-    },
-    {
-      "group": "计算与建模",
-      "items": [
-        "Python",
-        "MATLAB",
-        "数值仿真",
-        "数据处理",
-        "可视化与报告生成"
-      ]
-    },
-    {
-      "group": "机器学习与控制",
-      "items": [
-        "LSTM 时序建模",
-        "视觉 SLAM baseline",
-        "误差评估",
-        "轨迹 / 运动学分析",
-        "实验复盘"
-      ]
-    }
-  ],
   "projects": [
     {
-      "time": "2026.06",
-      "name": "NASA C-MAPSS RUL Prediction",
-      "type": "航空发动机健康管理 / 剩余寿命预测",
-      "status": "research workflow",
-      "problem": "面向 NASA C-MAPSS 涡扇发动机退化数据集，单纯比较整体 RMSE 难以说明模型在临近失效阶段、跨子集迁移和维修触发决策中的可靠性。",
-      "solution": "搭建可复现实验框架，对 Ridge、Random Forest、Gradient Boosting、LSTM、GRU、1D-CNN 等模型进行基线对比，并加入 critical-zone RMSE、NASA S-score、过度乐观预测、不确定性、传感器鲁棒性和维修决策模拟评估。",
-      "result": "形成从数据预处理、模型训练、多种子实验、消融分析、图表生成到论文材料整理的研究流水线；当前定位为安全感知的 RUL benchmarking workflow，而不是声称提出新的 SOTA 架构。",
-      "stack": [
-        "Python",
-        "PyTorch",
-        "scikit-learn",
-        "C-MAPSS",
-        "RUL Prediction",
-        "Safety Metrics"
-      ],
-      "repo": "https://github.com/EthanHuangEbor/Cmaps_RULE"
-    },
-    {
-      "time": "2026.06",
-      "name": "MTA-VHEP 变循环混合电推进概念设计",
-      "type": "航空发动机总体设计 / 概念仿真",
-      "status": "V0.2 completed",
-      "problem": "面向中型运输机任务，探索三涵道变循环涡扇与短时混合电推进组合的总体设计可行性，需要在概念设计阶段保持假设、物理趋势和输出表格可追溯。",
-      "solution": "搭建从构型、标准大气、燃油 / 气动、发动机代理模型、混合电系统、航程任务求解到约束检查和敏感性分析的 Python 仿真链路。",
-      "result": "完成端到端概念链和 225 组敏感性分析，可生成报告级表格与图像，用于说明设计变量对任务与推进指标的影响。",
-      "stack": [
-        "Python",
-        "YAML",
-        "Mission Solver",
-        "Propulsion",
-        "Sensitivity Study"
-      ],
+      "name": "MTA-VHEP",
+      "subtitle": "变循环混合电推进概念设计",
+      "description": "面向中型运输机，搭建从发动机与混合电系统到航程任务的概念仿真链路，完成 225 组敏感性分析。",
+      "tags": ["Python", "Propulsion", "概念设计"],
       "repo": "https://github.com/EthanHuangEbor/AeroEngineDesign_BasedOnAI"
     },
     {
-      "time": "2026.05",
-      "name": "KITTI ORB / DSO / SVO Python SLAM Baselines",
-      "type": "机器学习 / 视觉 SLAM",
-      "status": "research baseline",
-      "problem": "课程和研究场景中需要对 ORB、DSO、SVO 三类视觉 SLAM / VO 方法做可复现比较，但官方级 C++ 实现不适合作为轻量实验 baseline 直接展开。",
-      "solution": "基于 KITTI Odometry stereo 数据集整理 Python baseline，包含 benchmark、ablation、误差评估、轨迹绘图与多算法 profile。",
-      "result": "形成可运行的视觉 SLAM 比较框架，并明确边界：这是研究 baseline，不声称达到官方论文级系统性能。",
-      "stack": [
-        "Python",
-        "KITTI",
-        "ORB",
-        "DSO",
-        "SVO",
-        "Benchmark"
-      ],
+      "name": "SLAM Baselines",
+      "subtitle": "视觉定位与建图研究基线",
+      "description": "在 KITTI 数据集上比较 ORB、DSO、SVO 三类 Python 研究基线，统一轨迹评估与消融分析。",
+      "tags": ["Python", "Computer Vision", "KITTI"],
       "repo": "https://github.com/EthanHuangEbor/MachineLearning"
     },
     {
-      "time": "2026.04",
-      "name": "Consistency-Driven Dual LSTM Soft Robot",
-      "type": "科研复现 / 软体机器人控制",
-      "status": "baseline reproduction",
-      "problem": "可穿戴气动软体机械臂存在滞后和逆解一对多问题，需要验证 forward / inverse 双 LSTM 与 cycle consistency 对可执行压力序列的作用。",
-      "solution": "整理论文复现仓库、传统 baseline 与消融对照：forward 模型学习压力历史到位姿，inverse 模型学习目标条件下的压力序列，并用一致性损失约束。",
-      "result": "复现实验结论：加入 consistency loss 能提升物理可执行性；仓库保留数据流程、模型训练与 baseline 对比记录。",
-      "stack": [
-        "Python",
-        "LSTM",
-        "Soft Robotics",
-        "Kinematics",
-        "Ablation Study"
-      ],
-      "repo": "https://github.com/EthanHuangEbor/Dual_LSTM_SoftRobot"
+      "name": "VoiceLens",
+      "subtitle": "为 AI 工具接入语音",
+      "description": "实时语音输入与音频转写，共用一套引擎，连接 DeepSeek Harness 插件、命令行与多种转写服务。",
+      "tags": ["JavaScript", "Speech", "CLI"],
+      "repo": "https://github.com/EthanHuangEbor/VoiceLens"
+    },
+    {
+      "name": "Agent-Team",
+      "subtitle": "三省六部式多智能体协作",
+      "description": "面向 Codex 与 Claude Code 的技能包，将规划、审议、执行与复核组织成职责清晰的协作流程。",
+      "tags": ["Agent Skills", "Codex", "Claude Code"],
+      "repo": "https://github.com/EthanHuangEbor/Agent-Team"
+    },
+    {
+      "name": "NorthBridge Trade",
+      "subtitle": "北贸星桥 · 企业外贸转型原型",
+      "description": "以规则评测梳理企业需求，匹配服务商候选，并生成可解释的外贸行动建议书。",
+      "tags": ["JavaScript", "Rule Engine", "MVP"],
+      "repo": "https://github.com/EthanHuangEbor/ECompany"
+    },
+    {
+      "name": "Hubei Gaokao Advisor",
+      "subtitle": "湖北高考志愿推荐原型",
+      "description": "按院校专业组生成“冲、稳、保”志愿草表，提供数据导入与推荐解释；演示数据为虚构样本。",
+      "tags": ["Python", "FastAPI", "MVP"],
+      "repo": "https://github.com/EthanHuangEbor/hubei-gaokao-advisor"
+    },
+    {
+      "name": "DSH Input Queue",
+      "subtitle": "可编辑的智能体消息队列",
+      "description": "为 DeepSeek Harness 增加可见的输入队列，支持逐条编辑、删除、调整顺序与即时插话。",
+      "tags": ["TypeScript", "Plugin", "Developer Tools"],
+      "repo": "https://github.com/EthanHuangEbor/dsh-input-queue"
     }
   ],
-  "studentWork": [
+  "research": [
     {
-      "time": "2025.09 - 至今",
-      "level": "校级",
-      "organization": "北京航空航天大学校团委组织部",
-      "role": "校团委组织部成员",
-      "summary": "参与校级优干、学生干部、荣誉称号、社会工作奖学金、团费收取和向党推优等材料审核与整理，同步承担团日活动视频材料梳理和组织部推文撰写，训练了跨部门材料治理、流程意识和严谨表达能力。",
-      "status": "在任",
-      "tags": [
-        "校团委",
-        "材料审核",
-        "组织工作"
-      ]
+      "name": "可穿戴软体机械臂运动学控制",
+      "period": "2026.04–2026.07",
+      "description": "以双 LSTM 与循环一致性约束建模气动软臂的正、逆运动学。负责对照实验设计，实现三类基线，包括分段恒曲率（PCC）控制算法。",
+      "note": "论文第三作者 · IEEE RA-L 修订后在审",
+      "tags": ["Soft Robotics", "LSTM", "Control"]
     },
     {
-      "time": "2026.02 - 至今",
-      "level": "校级",
-      "organization": "远航工作室",
-      "role": "远航工作室成员",
-      "summary": "参与港中文暑期学校项目管理，负责流程推进、材料对接和进度维护，在跨校项目执行中训练了项目管理、沟通协调和过程留痕能力。",
-      "status": "在任",
-      "tags": [
-        "远航工作室",
-        "项目管理",
-        "材料对接"
-      ]
+      "name": "基于神经网络的涡轮盘设计优化",
+      "period": "2026.02–2026.06",
+      "description": "完成 ANSYS 拓扑优化数据提取与特征构建，实现 FNN / MLP 模型，用于预测涡轮盘优化结果。",
+      "tags": ["ANSYS", "MLP", "Optimization"]
     },
     {
-      "time": "2025.10 - 至今",
-      "level": "校级",
-      "organization": "智慧北航工作室",
-      "role": "智慧北航工作室成员",
-      "summary": "参与多次校园活动策划与推文撰写，负责活动信息整理、宣传口径设计和过程材料归档，提升了活动策划、新媒体表达和公共事务执行能力。",
-      "status": "在任",
-      "tags": [
-        "智慧北航",
-        "活动策划",
-        "推文撰写"
-      ]
-    },
-    {
-      "time": "2026.02 - 2026.06",
-      "level": "校级",
-      "organization": "北航求是研修班",
-      "role": "求是研修班第七期学员",
-      "summary": "参与求是研修班第七期理论学习与集体研修，完成学习记录、个人感想和活动沉淀，补充了理论学习、公共表达和自我复盘能力。",
-      "status": "已完成",
-      "tags": [
-        "求是研修班",
-        "理论学习",
-        "成长记录"
-      ]
-    },
-    {
-      "time": "2025.09 - 至今",
-      "level": "院级",
-      "organization": "北航动力学院学生会",
-      "role": "动力学生会成员",
-      "summary": "独立对接北京非遗传承人，打造“非遗印章”品牌系列活动，并服务助理学院招新宣传；同时参与权益树洞、职业规划大赛、动力之星、中小学生飞行器大赛志愿服务和双关工作坊等组织工作，提升了资源对接、品牌活动设计和现场执行能力。",
-      "status": "在任",
-      "tags": [
-        "动力学生会",
-        "品牌活动",
-        "招新宣传"
-      ]
-    },
-    {
-      "time": "2025.09 - 至今",
-      "level": "院级",
-      "organization": "北航动力学院学支",
-      "role": "动力学支成员",
-      "summary": "参与学支成绩报告和多维度数据图表整理，梳理专业成绩、GPA、重点学科和五维度得分等信息，并参与志愿时长立项工作，训练了数据清洗、图表表达和制度化材料建设能力。",
-      "status": "在任",
-      "tags": [
-        "动力学支",
-        "数据整理",
-        "志愿管理"
-      ]
-    },
-    {
-      "time": "2025.09 - 至今",
-      "level": "院级",
-      "organization": "北航动力学院启航宣讲团",
-      "role": "启航宣讲团成员",
-      "summary": "为北京市委学习班讲解沙河航空馆，前往北航附小开展常态化航空科普教学，并参与宣讲资料、讲解词和 PPT 完善，提升了公共讲解、课程组织和面向不同受众的表达能力。",
-      "status": "在任",
-      "tags": [
-        "启航宣讲团",
-        "航空科普",
-        "讲解教学"
-      ]
-    },
-    {
-      "time": "2026.01",
-      "level": "院级",
-      "organization": "心起点实践队",
-      "role": "心起点实践队副队长",
-      "summary": "独立负责两地累计 28 人的线下实践组织工作，共同负责三地累计 45 人的实践管理；通过多方联系将实践地点从 7 家企业扩充至 15 场调研座谈会，训练了复杂行程统筹、外部沟通和团队管理能力。",
-      "status": "已完成",
-      "tags": [
-        "社会实践",
-        "副队长",
-        "组织统筹"
-      ]
-    },
-    {
-      "time": "2025.04 - 2025.10",
-      "level": "院级",
-      "organization": "长翼久安团队",
-      "role": "长翼久安团队成员",
-      "summary": "参与长城线下实践，与八达岭、雁门关长城达成合作意向，并完成折叠款小型无人机的建模设计与方案论证，锻炼了需求调研、工程表达和方案评估能力。",
-      "status": "已完成",
-      "tags": [
-        "社会实践",
-        "无人机",
-        "方案论证"
-      ]
-    },
-    {
-      "time": "2024.09 - 2026.06",
-      "level": "书院",
-      "organization": "守锷书院学生会",
-      "role": "守锷书院学生会主席团成员",
-      "summary": "2024.09-2025.04 任活动部工作人员，2025.04-2026.06 任主席团成员；任职期间组织迎新摊位、书院新年晚会等大型活动，响应“体育锻炼年”打造体育嘉年华品牌，推动娱乐性体育活动常态化覆盖全院师生。",
-      "status": "已任职",
-      "tags": [
-        "守锷书院",
-        "主席团",
-        "大型活动"
-      ]
-    },
-    {
-      "time": "2024.09 - 2025.07",
-      "level": "书院",
-      "organization": "守锷书院",
-      "role": "守锷书院导助",
-      "summary": "独立接待北京汇文中学师生代表 50 人次，参与守锷书院国奖答辩组织及摄影工作，常态化服务书院办公事项，覆盖消防材料、来访接待、翻译、生源材料和基金评分等事务。",
-      "status": "已任职",
-      "tags": [
-        "书院导助",
-        "来访接待",
-        "事务支持"
-      ]
-    },
-    {
-      "time": "2025.09 - 至今",
-      "level": "班团",
-      "organization": "240412 小班",
-      "role": "240412 小班长",
-      "summary": "负责班级日常组织、第一次小班会、团支部评选、档案整理和团日活动材料沉淀，在班团建设中训练了组织动员、材料规范化和同学沟通能力。",
-      "status": "在任",
-      "tags": [
-        "班团建设",
-        "小班长",
-        "团支部材料"
-      ]
-    },
-    {
-      "time": "2024.09 - 2026.07",
-      "level": "班团",
-      "organization": "247623 小班",
-      "role": "247623 小班学委",
-      "summary": "负责班级学习事务支持、学习信息传达和学习材料整理，在长期服务同学的过程中训练了持续跟进、信息分发和学习共同体建设能力。",
-      "status": "在任",
-      "tags": [
-        "班级服务",
-        "学习支持",
-        "信息传达"
-      ]
-    },
-    {
-      "time": "2025.03 - 2025.06",
-      "level": "班团",
-      "organization": "SD1608 小班",
-      "role": "SD1608 小班长",
-      "summary": "组织党课学习、主题活动调研报告、视频材料和学习强基资料整理，推动小班主题教育活动落地，训练了党建材料整理、分工协调和成果归档能力。",
-      "status": "已完成",
-      "tags": [
-        "党建活动",
-        "小班长",
-        "主题教育"
-      ]
-    },
-    {
-      "time": "2025.07 - 2025.10",
-      "level": "志愿",
-      "organization": "招生与志愿服务",
-      "role": "招生组成员 / 志愿者",
-      "summary": "参与湖北省高考招生相关工作，担任 Cubesat 北航立方星国际暑期学校志愿者和 ICFVM 大会志愿者，在招生咨询、国际活动保障和现场服务中提升了对外沟通与临场协作能力。",
-      "status": "已完成",
-      "tags": [
-        "招生工作",
-        "志愿服务",
-        "国际活动"
-      ]
-    }
-  ],
-  "awards": [
-    {
-      "time": "待补充",
-      "title": "奖项 / 证书记录模板",
-      "issuer": "颁发单位待补充",
-      "level": "级别 / 类别待补充",
-      "description": "奖项说明、获奖原因、对应课程、项目或竞赛。",
-      "status": "待补充",
-      "tags": [
-        "证书",
-        "荣誉",
-        "材料归档"
-      ]
-    }
-  ],
-  "candidateSections": [
-    {
-      "title": "科研经历",
-      "reason": "记录清楚的问题、方法、结果和项目边界。",
-      "implementation": "继续把 GitHub 仓库、README、实验图表和复盘文字互相连接。"
-    },
-    {
-      "title": "学工经历",
-      "reason": "整理学生工作、组织服务和长期负责事项。",
-      "implementation": "记录任期、组织、职责、代表活动、结果和证明材料。"
-    },
-    {
-      "title": "所获奖项",
-      "reason": "集中保存奖项、荣誉和证书材料。",
-      "implementation": "记录获奖时间、颁发单位、级别、对应项目和证书链接。"
-    },
-    {
-      "title": "知识图谱",
-      "reason": "把课程、论文、项目和长期思考整理成可检索、可追溯的节点网络。",
-      "implementation": "每篇 Markdown 笔记保留领域、标签、摘要和双链。"
-    },
-    {
-      "title": "见天地",
-      "reason": "旅行和城市漫游可以成为长期视野变化的记录。",
-      "implementation": "记录地点、同行、路线、观察和一段真正的感受。"
-    },
-    {
-      "title": "见众生",
-      "reason": "人物短记可以保存身边人的具体处境、语言和选择。",
-      "implementation": "记录人物或角色、相遇场景、记得住的话和它改变的判断。"
-    },
-    {
-      "title": "见自己",
-      "reason": "个人成长和阶段复盘决定长期选择，需要被认真保存。",
-      "implementation": "记录阶段问题、当时判断、做法变化和下一个行动。"
-    },
-    {
-      "title": "致谢",
-      "reason": "保存具体的吃喝记录。",
-      "implementation": "分成好吃的和好喝的，记录地点、风味、价格和复访意愿。"
-    }
-  ],
-  "knowledgeAssets": [
-    {
-      "type": "Markdown Archive",
-      "title": "结构化知识笔记",
-      "detail": "课程、阅读、工程工具等内容按领域保存。",
-      "notePath": "content/knowledge/个人成长/学习笔记沉淀流程.md"
-    },
-    {
-      "type": "Course Pack",
-      "title": "概率统计",
-      "detail": "整合复习资料、考前速记、刷题网页和错题复盘，作为概率统计课程的唯一知识入口。",
-      "href": "assets/quizzes/prob_stats_front9_quiz.html",
-      "notePath": "content/knowledge/课程/概率统计.md"
-    },
-    {
-      "type": "Course Knowledge Base",
-      "title": "工程热力学",
-      "detail": "分章整理系统边界、能量方程、工质性质、热力过程、第二定律和动力循环，并收录漫画热力学素材。",
-      "href": "assets/materials/engineering-thermodynamics/manga-thermodynamics.pdf",
-      "notePath": "content/knowledge/课程/工程热力学/工程热力学.md"
-    },
-    {
-      "type": "Course Pack",
-      "title": "数学物理",
-      "detail": "收录完整历年例题 PDF，作为数学物理复习资料入口，后续可继续拆成题型和方法节点。",
-      "href": "assets/materials/mathematical-physics/math-phys-review-full-past-examples.pdf",
-      "notePath": "content/knowledge/课程/数学物理.md"
-    },
-    {
-      "type": "Quiz Platform",
-      "title": "军事理论刷题平台",
-      "detail": "整合军理提纲、复习重点、历年题库、2026 时事补充和 PDF 增强题库；支持选择、判断、填空、论述、模拟卷和错题复盘。",
-      "href": "assets/quizzes/military-theory-final-review.html",
-      "notePath": "content/knowledge/课程/军事理论期末刷题记录.md"
-    },
-    {
-      "type": "Method Note",
-      "title": "LLM-Wiki 与个人知识图谱",
-      "detail": "笔记上云、双链、Error Book 和 LLM 可读 Wiki 的方法入口。",
-      "notePath": "content/knowledge/阅读/LLM-Wiki与个人知识图谱.md"
-    }
-  ],
-  "knowledgeUpdateRules": [
-    {
-      "title": "新增笔记",
-      "detail": "在知识目录中新建 Markdown，补齐标题、日期、领域、摘要和标签。"
-    },
-    {
-      "title": "接入素材",
-      "detail": "刷题网页、图片、扫描件和实验图表都由一篇笔记承接入口。"
-    },
-    {
-      "title": "建立连接",
-      "detail": "每篇正式笔记至少连接 2 个已有节点；错题、误判和实验失败单独写入可复盘的 Error Book 段落。"
-    },
-    {
-      "title": "发布前检查",
-      "detail": "运行 node scripts/build-index.mjs，确认新节点、双链和公开边界，再提交推送。"
-    }
-  ],
-  "siteReflections": [
-    {
-      "title": "科研证据继续前置",
-      "detail": "把每个项目补上更稳定的 README、关键图表、实验边界和复现实验记录，让导师可以快速判断问题、方法、结果和可信度。"
-    },
-    {
-      "title": "学工与奖项补证据",
-      "detail": "学工经历已经成型，下一步补正式任职名称、奖项证书和可公开链接；所获奖项页需要尽快从模板升级为真实条目。"
-    },
-    {
-      "title": "知识图谱做成长期资产",
-      "detail": "把课程、论文、项目和手写推导统一进入 PKM 流程，公开页只展示最清楚、最能复用的知识节点。"
-    },
-    {
-      "title": "生活内容保持低噪声",
-      "detail": "生活页继续保留“见天地 / 见众生 / 见自己”的结构，用少量高质量记录展示观察力和审美，不抢科研主线。"
+      "name": "基于 PINN 的辐射场预测",
+      "description": "参与辐射场机器学习研究，探索将物理约束引入预测模型。",
+      "tags": ["Physics-informed ML", "Radiation"]
     }
   ]
 }

@@ -26,8 +26,8 @@ jobs:
         with:
           node-version: 20
 
-      - name: Build content indexes
-        run: node scripts/build-index.mjs
+      - name: Build portfolio
+        run: npm run build
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
@@ -35,7 +35,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: dist
 
   deploy:
     environment:
