@@ -10,6 +10,11 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
 })[char]);
 
 if (!projects?.length || !research?.length) throw new Error('Project and research entries are required.');
+const categories = [
+  { id: 'plugins', label: '插件', items: [] },
+  { id: 'products', label: '产品', items: [] },
+  { id: 'reproductions', label: '复现', items: [] }
+];
 const seen = new Set();
 for (const project of projects) {
   if (!project.name || !project.description || !project.tags?.length) {
@@ -19,9 +24,25 @@ for (const project of projects) {
     throw new Error(`Invalid project repository: ${project.repo}`);
   }
   if (seen.has(project.repo)) throw new Error(`Duplicate repository: ${project.repo}`);
+  const group = categories.find(category => category.label === project.category);
+  if (!group) throw new Error(`Unknown category for ${project.name}: ${project.category}`);
+  group.items.push(project);
   seen.add(project.repo);
 }
+const groups = categories.filter(group => group.items.length);
 const tags = items => `<ul class="tags" aria-label="技术与方向">${items.map(tag => `<li>${escape(tag)}</li>`).join('')}</ul>`;
+
+const renderProject = project => `          <article class="project">
+            <div class="project-title">
+              <h4><a href="${escape(project.repo)}">${escape(project.name)}</a></h4>
+              <p class="subtitle">${escape(project.subtitle)}</p>
+            </div>
+            <div class="project-body">
+              <p>${escape(project.description)}</p>
+              ${tags(project.tags)}
+            </div>
+            <a class="repo-link" href="${escape(project.repo)}" aria-label="在 GitHub 查看 ${escape(project.name)}">代码</a>
+          </article>`;
 
 const html = `<!doctype html>
 <!-- Generated from data/site.json by scripts/build.mjs. -->
@@ -29,7 +50,7 @@ const html = `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="黄奕博 Ethan Huang，北航飞行器动力工程本科生。公开项目与科研经历，涵盖机器学习、机器人和开发工具。">
+  <meta name="description" content="${escape(profile.name)} ${escape(profile.englishName)}，${escape(profile.affiliation)}。公开项目与科研经历，涵盖机器学习、机器人和开发工具。">
   <meta name="theme-color" content="#fafbfa">
   <meta property="og:type" content="website">
   <meta property="og:title" content="黄奕博 · Ethan Huang">
@@ -66,23 +87,17 @@ const html = `<!doctype html>
       </section>
 
       <section class="work-section" id="projects" aria-labelledby="projects-title">
-        <div class="section-heading">
+        <div class="section-heading projects-heading">
           <div><p class="eyebrow">Open source</p><h2 id="projects-title">公开项目</h2></div>
+          <nav class="category-nav" aria-label="项目分类">
+${groups.map(group => `            <a href="#${group.id}">${group.label}</a>`).join('\n')}
+          </nav>
           <a class="quiet-link" href="${escape(profile.github)}?tab=repositories&amp;type=public">全部公开仓库</a>
         </div>
-        <div class="project-list">
-${projects.map(project => `          <article class="project">
-            <div class="project-title">
-              <h3><a href="${escape(project.repo)}">${escape(project.name)}</a></h3>
-              <p class="subtitle">${escape(project.subtitle)}</p>
-            </div>
-            <div class="project-body">
-              <p>${escape(project.description)}</p>
-              ${tags(project.tags)}
-            </div>
-            <a class="repo-link" href="${escape(project.repo)}" aria-label="在 GitHub 查看 ${escape(project.name)}">代码</a>
-          </article>`).join('\n')}
-        </div>
+${groups.map(group => `        <section class="project-group" id="${group.id}" aria-labelledby="${group.id}-title">
+          <h3 id="${group.id}-title">${group.label}</h3>
+${group.items.map(renderProject).join('\n')}
+        </section>`).join('\n')}
       </section>
 
       <section class="work-section research-section" id="research" aria-labelledby="research-title">

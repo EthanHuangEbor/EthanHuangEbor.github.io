@@ -2,7 +2,7 @@
   "profile": {
     "name": "黄奕博",
     "englishName": "Ethan Huang",
-    "affiliation": "北京航空航天大学 · 飞行器动力工程 · 2024 级本科生",
+    "affiliation": "OOOOOO大学 · 飞行器动力工程 · 2024 级本科生",
     "intro": "探索机器学习与工程的交汇，做一些有用的工具。",
     "focus": ["AI for Science", "Robotics", "Developer Tools"],
     "email": "24376333@buaa.edu.cn",
@@ -12,6 +12,7 @@
   "projects": [
     {
       "name": "MTA-VHEP",
+      "category": "产品",
       "subtitle": "变循环混合电推进概念设计",
       "description": "面向中型运输机，搭建从发动机与混合电系统到航程任务的概念仿真链路，完成 225 组敏感性分析。",
       "tags": ["Python", "Propulsion", "概念设计"],
@@ -19,6 +20,7 @@
     },
     {
       "name": "SLAM Baselines",
+      "category": "复现",
       "subtitle": "视觉定位与建图研究基线",
       "description": "在 KITTI 数据集上比较 ORB、DSO、SVO 三类 Python 研究基线，统一轨迹评估与消融分析。",
       "tags": ["Python", "Computer Vision", "KITTI"],
@@ -26,6 +28,7 @@
     },
     {
       "name": "VoiceLens",
+      "category": "插件",
       "subtitle": "为 AI 工具接入语音",
       "description": "实时语音输入与音频转写，共用一套引擎，连接 DeepSeek Harness 插件、命令行与多种转写服务。",
       "tags": ["JavaScript", "Speech", "CLI"],
@@ -33,6 +36,7 @@
     },
     {
       "name": "Agent-Team",
+      "category": "插件",
       "subtitle": "三省六部式多智能体协作",
       "description": "面向 Codex 与 Claude Code 的技能包，将规划、审议、执行与复核组织成职责清晰的协作流程。",
       "tags": ["Agent Skills", "Codex", "Claude Code"],
@@ -40,6 +44,7 @@
     },
     {
       "name": "NorthBridge Trade",
+      "category": "产品",
       "subtitle": "北贸星桥 · 企业外贸转型原型",
       "description": "以规则评测梳理企业需求，匹配服务商候选，并生成可解释的外贸行动建议书。",
       "tags": ["JavaScript", "Rule Engine", "MVP"],
@@ -47,6 +52,7 @@
     },
     {
       "name": "Hubei Gaokao Advisor",
+      "category": "产品",
       "subtitle": "湖北高考志愿推荐原型",
       "description": "按院校专业组生成“冲、稳、保”志愿草表，提供数据导入与推荐解释；演示数据为虚构样本。",
       "tags": ["Python", "FastAPI", "MVP"],
@@ -54,6 +60,7 @@
     },
     {
       "name": "DSH Input Queue",
+      "category": "插件",
       "subtitle": "可编辑的智能体消息队列",
       "description": "为 DeepSeek Harness 增加可见的输入队列，支持逐条编辑、删除、调整顺序与即时插话。",
       "tags": ["TypeScript", "Plugin", "Developer Tools"],
