@@ -101,3 +101,8 @@ footer div { display: flex; flex-wrap: wrap; gap: 1.5rem; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+@media (max-width: 480px) {
+  .site-header { flex-wrap: wrap; gap: .25rem; padding-block: 1rem; }
+  .site-header nav { width: 100%; justify-content: space-between; }
+}

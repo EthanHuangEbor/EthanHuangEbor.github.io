@@ -72,6 +72,7 @@ const html = `<!doctype html>
       <nav aria-label="主导航">
         <a href="#projects">项目</a>
         <a href="#research">科研</a>
+        <a href="/control/">自控刷题</a>
         <a href="${escape(profile.github)}">GitHub</a>
       </nav>
     </header>
@@ -127,9 +128,11 @@ ${research.map(item => `          <article class="research-item">
 </html>
 `.replace(/^ +$/gm, '');
 
-// Publish only the portfolio. Source notes and course materials are not site assets.
+// Publish only the portfolio and the selected quiz. Keep all other notes outside dist.
 const dist = path.join(root, 'dist');
 await rm(dist, { recursive: true, force: true });
+await mkdir(path.join(dist, 'control'), { recursive: true });
+await copyFile(path.join(root, 'control/index.html'), path.join(dist, 'control/index.html'));
 await mkdir(path.join(dist, 'assets/css'), { recursive: true });
 await mkdir(path.join(dist, 'assets/img'), { recursive: true });
 await writeFile(path.join(root, 'index.html'), html);
