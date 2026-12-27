@@ -2,14 +2,27 @@
 <style>
 *{box-sizing:border-box}body{background:#f3f5f4;color:#142d42;font:16px/1.72 system-ui,"PingFang SC",sans-serif;margin:0}main{max-width:1060px;margin:auto;padding:22px 16px 70px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}a,b,summary,h3{color:#006859}a{text-decoration:none}small,footer{font-size:14px;color:#536877}h1{font-size:25px;margin:7px 0 14px}h2{font-size:20px;margin:10px 0}h3{font-size:16px;margin:18px 0 4px}button,select,textarea,input{font:inherit;border:1px solid #c9d6d8;border-radius:10px;background:white;color:inherit;padding:8px 13px;max-width:100%}button,select,summary{cursor:pointer}button:hover{border-color:#08766c}button:disabled{opacity:.5;cursor:default}.active,.good{color:white;background:#006859;border-color:#006859}.bad{background:#ffece4;color:#903b1a;border-color:#cc7856}nav{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0}nav button{padding:12px;font-weight:650}section,aside{background:white;border:1px solid #dbe3e2;border-radius:16px;padding:22px;min-width:0}aside{align-self:start;padding:15px}#layout{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:14px;margin:14px 0}.left{justify-content:flex-start}.mini button,.mini select,#list button{font-size:14px;padding:6px 10px}#list{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px}#list button{padding:5px 0}.here{outline:2px solid #142d42;outline-offset:1px}article,.context{white-space:pre-wrap;overflow-wrap:anywhere}.context,article{padding:14px;background:#f2f7f6;border-radius:10px;margin:12px 0}.context{font-size:15px;background:#f1f4f7}textarea{width:100%;resize:vertical;margin:8px 0}pre{overflow-x:auto;white-space:pre;font:14px/1.6 Menlo,monospace}article aside{border:none;background:none;color:#516976;font-size:14px;padding:6px 0}svg{max-height:355px}.opt{display:block;text-align:left;width:100%;margin:7px 0}.opt b{margin-right:14px;color:inherit}#answer{border-top:1px solid #d9e2df;margin-top:16px}p{margin:5px 0 12px}.line{margin-top:20px;padding-top:12px;border-top:1px solid #e0e7e5}progress{width:100%;height:9px;accent-color:#08766c}#guide{margin-top:16px}#guide button{margin:4px}#guide details{padding:10px 0;border-bottom:1px solid #e1e8e4}#guide summary{font-weight:600}#selection{flex:1;min-width:110px}#choice{margin:14px 0}.warn{color:#91491a}summary{font-size:15px}footer{margin-top:15px}input{min-width:0;width:180px}button{touch-action:manipulation}
 @media(max-width:740px){main{padding:14px 10px}#layout{grid-template-columns:1fr}section{padding:15px}#list{grid-template-columns:repeat(8,1fr)}nav button{padding:9px 0;font-size:14px}h2{font-size:18px}nav button span{display:block;font-size:12px}input{width:120px}h1{font-size:22px}button{font-size:15px}}
+
+[hidden]{display:none!important}
+#reading{margin:14px 0}.sheet{margin:14px 0 22px;scroll-margin-top:12px;overflow-wrap:anywhere}
+.sheet h2{font-size:19px}.solution{border-left:4px solid #08766c;color:#064e44;font-weight:600;background:#e6f5ef}
+.solution strong{display:block;font-size:13px;letter-spacing:.12em;margin-bottom:5px}
+.sheet pre{font-weight:500}.sheet .context{padding:9px 12px}
+.variants{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+.addition{color:#42596a;margin:6px 0 14px}.pitfall{padding:10px 0;border-bottom:1px solid #dfe8e4}
+.pitfall b{color:#99511d}.related{margin-top:10px}#book{max-width:850px;margin:auto}
+#readtools{max-width:850px;margin:0 auto}.sheet h3{margin-top:12px}
+@media(max-width:640px){.variants{grid-template-columns:1fr}.sheet h2{font-size:17px}.solution{padding:12px}}
+@media print{header,nav,main>.row,#study>.row,#readtools,button,.related,footer{display:none!important}.sheet{break-inside:avoid;padding:10px}body{font-size:13px}.sheet pre{white-space:pre-wrap}}
 </style>
 <main>
 <header><a href="/exam/">← 考试小插件</a><a href="/control/">自控 B ↗</a></header>
 <h1>计算机软件技术基础</h1>
-<div class="row left mini"><button id="practice">刷题</button><button id="wrong">错题本</button><button id="guideBtn">考前提纲 · 34 组</button><button id="download">导出错题 ↓</button></div>
+<div class="row left mini"><button id="read">背诵版</button><button id="practice">刷题自测</button><button id="wrong">错题本</button><button id="guideBtn">考前提纲 · 34 组</button><button id="download">导出错题 ↓</button></div>
 <div id="study">
 <nav id="tabs"></nav>
 <div class="row mini"><select id="selection" aria-label="按考点筛选"></select><select id="source" aria-label="按试卷筛选"><option value="">全部卷</option><option>08</option><option>09</option><option>09-2</option><option>11</option><option>22秋</option></select><input id="search" placeholder="搜索题干" type="search" aria-label="搜索题干"><button id="clear">清除筛选</button></div>
+<div id="reading"><div id="readtools" class="row mini"><small>直接往下读。看完切到「刷题自测」，背诵不计入成绩。</small><select id="locate" aria-label="跳到题号"></select></div><div id="book"></div></div>
 <div id="layout"><section id="panel"></section><aside id="side"></aside></div>
 </div>
 <section id="guide" hidden></section>
@@ -1532,22 +1545,25 @@ const $=id=>document.getElementById(id),types=['填空题','选择题','大题']
 const groups=[...new Set(Q.map(x=>x.g))], get=id=>Q.find(x=>x.id===id);
 const safe=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 let data={};try{data=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
-let db=data.records||{},mode='practice',curr=get(location.hash.slice(1))||get(data.last)||Q[0],k=curr.k,view=[],revealed=false;
+let db=data.records||{},mode=(location.hash==='#quiz'||get(location.hash.slice(1)))?'practice':'read',curr=(mode==='read'?Q[0]:get(location.hash.slice(1))||get(data.last)||Q[0]),k=curr.k,view=[],revealed=false;
 const record=x=>db[x.id]||{}, grade=x=>record(x).grade;
-function save(){try{localStorage.setItem(key,JSON.stringify({records:db,last:curr.id}))}catch{$('notice').textContent='浏览器无法保存进度，请及时导出。'}}
+function save(){data.last=curr.id;try{localStorage.setItem(key,JSON.stringify({records:db,last:curr.id}))}catch{$('notice').textContent='浏览器无法保存进度，请及时导出。'}}
 function patch(obj){db[curr.id]={...record(curr),...obj};save()}
 function number(x){return Q.filter(y=>y.k===x.k).indexOf(x)+1}
 function name(x){return types[x.k]+' '+number(x)}
 function clearFilters(){$('selection').value=$('source').value=$('search').value=''}
 function eligible(x){return (mode!=='wrong'||grade(x)==='bad'||record(x).star)&&(!$('selection').value||x.g===$('selection').value)&&(!$('source').value||x.s.some(t=>t.split(' ')[0]===$('source').value))&&(x.q+x.c+x.g).toLowerCase().includes($('search').value.trim().toLowerCase())}
 function topbar(){
- for(const [id,m] of [['practice','practice'],['wrong','wrong'],['guideBtn','guide']])$(id).className=mode===m?'active':'';
+ $('reading').hidden=mode!=='read';$('layout').hidden=mode==='read';
+ if(mode==='read'&&location.hash!=='#read')history.replaceState(null,'','#read');
+ for(const [id,m] of [['read','read'],['practice','practice'],['wrong','wrong'],['guideBtn','guide']])$(id).className=mode===m?'active':'';
  $('wrong').textContent='错题本 · '+Q.filter(x=>grade(x)==='bad'||record(x).star).length;
  $('study').hidden=mode==='guide';$('guide').hidden=mode!=='guide';
  $('tabs').innerHTML=types.map((t,j)=>'<button class="'+(k===j?'active':'')+'" onclick="switchTo('+j+')">'+(j+1)+'　'+t+' <span>'+Q.filter(x=>x.k===j&&eligible(x)).length+' 题</span></button>').join('')
 }
 function refresh(){
  topbar();view=Q.filter(x=>eligible(x)&&x.k===k);
+ if(mode==='read'){book();return}
  if(!view.length){$('panel').innerHTML='<h2>当前板块没有匹配的题目</h2>看看其他题型的数量，或清除筛选。'+(mode==='wrong'?'<p>做错或标为“没把握”的题会收在这里。</p>':'');$('side').textContent='暂无题号';return}
  if(!view.includes(curr))curr=view[0];render()
 }
@@ -1575,12 +1591,66 @@ function toggleAnswer(){
  $('answer').innerHTML='<h3>考点　'+x.g+'</h3>'+(k===1?'<p>'+(d.pick!=null?'你选了 '+letters[d.pick]+'　':'')+'正确选项 <b>'+letters[x.a]+'</b></p>':'')+'<h3>怎么推出来</h3><p>'+safe(x.r)+'</p><h3>卷面答案</h3><article>'+x.h+'</article><h3 class="warn">换个问法，注意什么</h3><p>'+safe(x.w)+'</p>'+(k!==1?'<div class="row mini left"><button onclick="mark(\'good\')">已掌握</button><button onclick="mark(\'bad\')">还需练</button><small id="result">'+(d.grade==='good'?'已掌握':d.grade==='bad'?'已收进错题本':'对照答案自评')+'</small></div>':'')+(related.length?'<h3>同考点变式</h3><div class="row mini left">'+related.map(link).join('')+'</div>':'')
 }
 function link(x){return '<button onclick="jump(\''+x.id+'\')">'+name(x)+' · '+safe(x.q.slice(0,16))+(x.q.length>16?'…':'')+'</button>'}
-function change(m){mode=m;clearFilters();if(mode==='guide'){topbar();$('guide').innerHTML='<h2>按解题方法复习</h2><p>展开考点，比较同一方法在不同题型里的用法。套数按来源去重。</p>'+groups.map(g=>{let a=Q.filter(x=>x.g===g),papers=new Set(a.flatMap(x=>x.s.map(t=>t.split(' ')[0])));return '<details><summary>'+g+'　<small>'+papers.size+' 套 · '+a.length+' 题</small></summary>'+a.map(x=>'<div>'+link(x)+'<p>'+safe(x.r)+'</p></div>').join('')+'</details>'}).join('');return}
+function change(m){if(mode==='read'&&m==='practice'){curr=get(data.last)||Q[0];k=curr.k}mode=m;clearFilters();if(mode==='guide'){topbar();$('guide').innerHTML='<h2>按解题方法复习</h2><p>展开考点，比较同一方法在不同题型里的用法。套数按来源去重。</p>'+groups.map(g=>{let a=Q.filter(x=>x.g===g),papers=new Set(a.flatMap(x=>x.s.map(t=>t.split(' ')[0])));return '<details><summary>'+g+'　<small>'+papers.size+' 套 · '+a.length+' 题</small></summary>'+a.map(x=>'<div>'+link(x)+'<p>'+safe(x.r)+'</p></div>').join('')+'</details>'}).join('');return}
  if(m==='wrong')k=Q.find(eligible)?.k??k;refresh()}
 $('practice').onclick=()=>change('practice');$('wrong').onclick=()=>change('wrong');$('guideBtn').onclick=()=>change('guide');
 $('selection').innerHTML='<option value="">全部考点</option>'+groups.map(g=>'<option>'+g+'</option>').join('');
 for(let id of ['selection','source','search'])$(id).oninput=()=>{if(!Q.some(x=>x.k===k&&eligible(x)))k=Q.find(eligible)?.k??k;refresh()};
 $('clear').onclick=()=>{clearFilters();refresh()};
 $('download').onclick=()=>{let rows=Q.filter(x=>grade(x)==='bad'||record(x).star).map(x=>({...x,...record(x)}));if(!rows.length)return alert('当前没有错题或标记。');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));a.download='计软错题.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+// Reading never grades a question or overwrites a practice draft.
+const shortAnswers={
+ '0-20':'单链表、双链表、数据域、指针域。数据域存值，指针域存地址。',
+ '0-17':'科学计算软件、嵌入式软件、人工智能软件。',
+ '0-24':'分区管理、分段管理、分页管理、分区管理。',
+ '0-50':'深度、广度。','0-28':'计算机、网络适配卡（网卡）。',
+ '0-57':'网络、传输（运输）。','0-59':'页、页。','0-52':'编译、解释。',
+ '0-55':'C、255.255.255.0。','0-23':'资源。','0-49':'分区存储管理、分页存储管理。',
+ '0-85':'50 个。','0-86':'04　81　52　57　95　22　83　96',
+ '2-5':'n₀ = n₂ + 1。关键等式为 n − 1 = n₁ + 2n₂。',
+ '2-6':'499 个叶子结点。','2-8':'C 类，已划子网，前缀长度为 /27。',
+ '2-10':'子网号为 7（111₂），网络地址为 192.45.165.224/27，广播地址为 192.45.165.255。',
+ '2-1':'不能，2 挡住了 1。','2-3':'不能，3 挡住了 2。'
+};
+function readingCard(x){
+ const [mainAnswer,...notes]=x.h.split(/<aside>|<\/aside>/);
+ let answer=shortAnswers[x.id]||mainAnswer,extra=notes.filter(Boolean);
+ if(x.k===1){
+   answer=letters[x.a]+'　'+safe(x.o[x.a]);
+   if(['1-30','1-60','1-67'].includes(x.id))extra.unshift(mainAnswer.slice(2));
+ }
+ if(['2-5','2-6'].includes(x.id))extra.unshift(mainAnswer);
+ if(x.id==='2-108'){
+   const blocks=mainAnswer.match(/<pre>[^]*?<\/pre>/g);
+   answer=blocks[1];extra.unshift('原卷采用 SQL Server 的 TOP 写法，题干要求 SQL-92，以上给出对应的标准写法。'+blocks[0]);
+ }
+ const others=Q.filter(t=>t!==x&&t.g===x.g);
+ return `<section class="sheet" id="read-${x.id}">
+ <div class="row"><b>${name(x)}</b><small>${x.s.join(' · ')}</small></div>
+ <h2>${safe(x.q)}</h2>
+ ${x.c?'<div class="context">'+safe(x.c)+'</div>':''}
+ ${x.o.length?'<div class="variants">'+x.o.map((t,j)=>'<span>'+letters[j]+'　'+safe(t)+'</span>').join('')+'</div>':''}
+ <article class="solution"><strong>答案</strong>${answer}</article>
+ <h3>详细解析</h3><p>${safe(x.r)}</p>
+ ${extra.map(t=>'<div class="addition">'+t+'</div>').join('')}
+ <p class="pitfall"><b>易错点　</b>${safe(x.w)}</p>
+ <div class="row mini"><b>考点　${safe(x.g)}</b><button onclick="jump('${x.id}')">自测这题 →</button></div>
+ ${others.length?'<div class="row mini left related"><small>同考点</small>'+others.map(y=>'<button onclick="readAt(\''+y.id+'\')">'+name(y)+'</button>').join('')+'</div>':''}
+ </section>`;
+}
+function readAt(id){
+ const x=get(id);mode='read';clearFilters();curr=x;k=x.k;refresh();
+ $('read-'+id).scrollIntoView();
+}
+function book(){
+ $('book').innerHTML=view.length?view.map(readingCard).join('')+
+ '<div class="row"><button onclick="window.scrollTo(0,0)">↑ 回到顶部</button>'+
+ (k<2?'<button class="active" onclick="clearFilters();switchTo('+(k+1)+');window.scrollTo(0,0)">继续读'+types[k+1]+' →</button>':'<button class="active" onclick="jump(Q[0].id)">从第一题开始自测 →</button>')+'</div>':
+ '<section>这个板块没有匹配的题目，请换一个题型或清除筛选。</section>';
+ $('locate').innerHTML='<option value="">跳到题号</option>'+view.map(x=>'<option value="'+x.id+'">'+name(x)+' · '+safe(x.q.slice(0,18))+'</option>').join('');
+}
+$('locate').onchange=e=>{if(e.target.value)$('read-'+e.target.value).scrollIntoView();e.target.value=''};
+$('read').onclick=()=>{const id=curr.id;readAt(id);if(curr===view[0])window.scrollTo(0,0)};
+
 refresh()
 </script></html>
